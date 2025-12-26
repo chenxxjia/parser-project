@@ -1,6 +1,8 @@
 #include "parser.h"
 #include <stdio.h>
 #include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 void parse_key_value(const char *file_path) {
     FILE *fp = fopen(file_path, "r");
@@ -25,4 +27,31 @@ void parse_key_value(const char *file_path) {
     }
 
     fclose(fp);
+}
+
+int count_file_lines(const char *file_path) {
+    FILE *fp = fopen(file_path, "r");
+    if (!fp) {
+        perror("打开文件失败");
+        return -1;
+    }
+
+    int line_count = 0;
+    char ch;
+    while ((ch = fgetc(fp)) != EOF) {
+        if (ch == '\n') line_count++;
+    }
+    fclose(fp);
+    // 处理最后一行无换行符的情况
+    return line_count + (line_count > 0 ? 1 : 0);
+}
+
+// 在main函数中调用
+int main() {
+    const char *test_file = "test.txt";
+    int lines = count_file_lines(test_file);
+    if (lines >= 0) {
+        printf("%s 的行数：%d\n", test_file, lines);
+    }
+    return 0;
 }
